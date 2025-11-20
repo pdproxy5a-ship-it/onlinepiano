@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.piano-container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: white;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.piano {
+    background: #2c3e50;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    margin-bottom: 20px;
+}
+
+.keys {
+    position: relative;
+    display: flex;
+    height: 200px;
+}
+
+.key {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    border-radius: 0 0 5px 5px;
+}
+
+.key.white {
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(to bottom, #fff 0%, #f8f9fa 100%);
+    border: 1px solid #ddd;
+    border-right: none;
+    z-index: 1;
+}
+
+.key.white:last-child {
+    border-right: 1px solid #ddd;
+}
+
+.key.white.active {
+    background: linear-gradient(to bottom, #e3f2fd 0%, #bbdefb 100%);
+    box-shadow: inset 0 -3px 10px rgba(33, 150, 243, 0.4);
+    transform: translateY(2px);
+}
+
+.key.black {
+    width: 40px;
+    height: 60%;
+    background: linear-gradient(to bottom, #333 0%, #000 100%);
+    margin-left: -20px;
+    margin-right: -20px;
+    z-index: 2;
+    border-radius: 0 0 4px 4px;
+}
+
+.key.black.active {
+    background: linear-gradient(to bottom, #555 0%, #222 100%);
+    box-shadow: inset 0 -3px 10px rgba(255, 255, 255, 0.2);
+    transform: translateY(1px);
+}
+
+/* Position black keys */
+.key.black[data-note="C#4"] { position: absolute; left: 45px; }
+.key.black[data-note="D#4"] { position: absolute; left: 105px; }
+.key.black[data-note="F#4"] { position: absolute; left: 225px; }
+.key.black[data-note="G#4"] { position: absolute; left: 285px; }
+.key.black[data-note="A#4"] { position: absolute; left: 345px; }
+
+.controls {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.volume-control {
+    margin-bottom: 15px;
+}
+
+.volume-control label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.volume-control input {
+    width: 200px;
+}
+
+.instructions {
+    color: #666;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .key.white {
+        width: 40px;
+    }
+    
+    .key.black {
+        width: 30px;
+        margin-left: -15px;
+        margin-right: -15px;
+    }
+    
+    .key.black[data-note="C#4"] { left: 30px; }
+    .key.black[data-note="D#4"] { left: 70px; }
+    .key.black[data-note="F#4"] { left: 150px; }
+    .key.black[data-note="G#4"] { left: 190px; }
+    .key.black[data-note="A#4"] { left: 230px; }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .instructions p {
+        font-size: 0.8em;
+    }
+}

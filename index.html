@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Piano</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="piano-container">
+        <h1>Virtual Piano</h1>
+        <div class="piano">
+            <div class="keys">
+                <!-- White keys -->
+                <div class="key white" data-note="C4"></div>
+                <div class="key white" data-note="D4"></div>
+                <div class="key white" data-note="E4"></div>
+                <div class="key white" data-note="F4"></div>
+                <div class="key white" data-note="G4"></div>
+                <div class="key white" data-note="A4"></div>
+                <div class="key white" data-note="B4"></div>
+                <div class="key white" data-note="C5"></div>
+                
+                <!-- Black keys -->
+                <div class="key black" data-note="C#4"></div>
+                <div class="key black" data-note="D#4"></div>
+                <div class="key black" data-note="F#4"></div>
+                <div class="key black" data-note="G#4"></div>
+                <div class="key black" data-note="A#4"></div>
+            </div>
+        </div>
+        <div class="controls">
+            <div class="volume-control">
+                <label for="volume">Volume:</label>
+                <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
+            </div>
+            <div class="instructions">
+                <p>Click keys or use keyboard: A S D F G H J K (white keys) W E T Y U (black keys)</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
